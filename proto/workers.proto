@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package workers;
+
+option go_package = "workers/proto;proto";
+
+message Employee {
+  int64 id = 1;
+  string name = 2;
+  string position = 3;
+  int64 salary = 4;
+}
+
+message CreateEmployeeRequest {
+  string name = 1;
+  string position = 2;
+  int64 salary = 3;
+}
+
+message CreateEmployeeResponse {
+  Employee employee = 1;
+}
+
+message GetEmployeeRequest {
+  int64 id = 1;
+}
+
+message GetEmployeeResponse {
+  Employee employee = 1;
+}
+
+message UpdateEmployeeRequest {
+  int64 id = 1;
+  string name = 2;
+  string position = 3;
+  int64 salary = 4;
+}
+
+message UpdateEmployeeResponse {
+  Employee employee = 1;
+}
+
+message DeleteEmployeeRequest {
+  int64 id = 1;
+}
+
+message DeleteEmployeeResponse {
+  bool success = 1;
+}
+
+service EmployeeService {
+  rpc CreateEmployee (CreateEmployeeRequest) returns (CreateEmployeeResponse);
+  rpc GetEmployee (GetEmployeeRequest) returns (GetEmployeeResponse);
+  rpc UpdateEmployee (UpdateEmployeeRequest) returns (UpdateEmployeeResponse);
+  rpc DeleteEmployee (DeleteEmployeeRequest) returns (DeleteEmployeeResponse);
+}
